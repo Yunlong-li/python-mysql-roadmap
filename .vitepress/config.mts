@@ -1,5 +1,9 @@
 import { defineConfig } from 'vitepress'
 
+function encodeMermaidCode(code: string) {
+  return encodeURIComponent(code)
+}
+
 const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? ''
 const isUserOrOrgPage = repoName.endsWith('.github.io')
 const defaultGitHubPagesBase =
@@ -119,6 +123,22 @@ export default defineConfig({
     }
   },
   markdown: {
-    lineNumbers: true
+    lineNumbers: true,
+    config(md) {
+      const defaultFence =
+        md.renderer.rules.fence ||
+        ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options))
+
+      md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+        const token = tokens[idx]
+        const language = token.info.trim().split(/\s+/)[0]
+
+        if (language === 'mermaid') {
+          return `<ClientOnly><MermaidDiagram code="${encodeMermaidCode(token.content)}" /></ClientOnly>`
+        }
+
+        return defaultFence(tokens, idx, options, env, self)
+      }
+    }
   }
 })

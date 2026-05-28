@@ -1,0 +1,24 @@
+.mermaid-wrapper {
+  margin: 24px 0;
+  overflow-x: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  padding: 16px;
+}
+
+.mermaid-diagram {
+  min-width: 520px;
+  text-align: center;
+}
+
+.mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaid-error {
+  margin: 0;
+  color: var(--vp-c-danger-1);
+  white-space: pre-wrap;
+}
